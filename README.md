@@ -72,3 +72,7 @@ wire_api = "responses"
 ## Ports
 
 `29656` is the next free port in the other AI-related block (`29600–29899`).
+
+## Deploy
+
+`run.bat` option 4 copies the source to a server. Put `HOST=user@host` and `DEST=/path/on/server` in `deploy.local.ini` (git-ignored) first.

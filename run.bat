@@ -1,8 +1,8 @@
 @echo off
 rem LocalRouterService menu: run the stack on this PC (CPU or NVIDIA GPU), stop it, or copy it to the server.
 cd /d "%~dp0"
-set HOST=user@host
-set DEST=/path/on/server
+rem Server login and folder stay out of git: deploy.local.ini holds HOST=user@host and DEST=/path
+if exist deploy.local.ini for /f "usebackq tokens=1,* delims==" %%a in ("deploy.local.ini") do set "%%a=%%b"
 if /i "%~1"=="deploy" goto deploy
 if /i "%~1"=="cpu" goto cpu
 if /i "%~1"=="gpu" goto gpu
@@ -43,6 +43,8 @@ pause
 exit /b 0
 
 :deploy
+if not defined HOST goto nodeploy
+if not defined DEST goto nodeploy
 cd /d "%~dp0.."
 echo Copying LocalRouter and LocalRouterService to %HOST%:%DEST% ...
 ssh %HOST% "mkdir -p %DEST%" || goto fail
@@ -55,5 +57,10 @@ exit /b 0
 
 :fail
 echo That failed.
+pause
+exit /b 1
+
+:nodeploy
+echo Create deploy.local.ini in this folder with two lines: HOST=user@host and DEST=/path/on/server
 pause
 exit /b 1
