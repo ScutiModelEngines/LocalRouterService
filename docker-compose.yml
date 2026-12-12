@@ -177,6 +177,37 @@ services:
       - ${SERVICE_MODELS_PATH:-localrouter_files}:/models:ro
     networks: [localrouter]
 
+  worker-paddle:
+    build:
+      context: ${LOCALROUTER_SRC:-../LocalRouter}
+      dockerfile: workers/paddle/Dockerfile
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    image: localrouter_paddle:latest
+    restart: unless-stopped
+    profiles: ["paddle", "cpu"]
+    environment:
+      SERVICE_MODELS_DIR: /models
+      SERVICE_PORT: 8000
+    volumes:
+      - ${SERVICE_MODELS_PATH:-localrouter_files}:/models:ro
+    networks: [localrouter]
+
+  worker-sglang:
+    build:
+      context: ${LOCALROUTER_SRC:-../LocalRouter}
+      dockerfile: workers/sglang/Dockerfile
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    image: localrouter_sglang:latest
+    restart: unless-stopped
+    profiles: ["sglang", "gpu"]
+    environment:
+      SERVICE_MODELS_DIR: /models
+      SERVICE_PORT: 8000
+    shm_size: 16gb
+    volumes:
+      - ${SERVICE_MODELS_PATH:-localrouter_files}:/models:ro
+    networks: [localrouter]
+
 volumes:
   localrouter_data:
     name: localrouter_data
