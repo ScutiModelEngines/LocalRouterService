@@ -22,7 +22,7 @@ services:
           devices:
             - driver: nvidia
               count: 1
-              capabilities: [gpu, utility]
+              capabilities: [gpu, compute, utility]
   worker-tem:
     deploy:
       resources:
@@ -30,7 +30,7 @@ services:
           devices:
             - driver: nvidia
               count: 1
-              capabilities: [gpu, utility]
+              capabilities: [gpu, compute, utility]
   worker-audio8:
     deploy:
       resources:
@@ -38,7 +38,7 @@ services:
           devices:
             - driver: nvidia
               count: 1
-              capabilities: [gpu, utility]
+              capabilities: [gpu, compute, utility]
   worker-ming3:
     deploy:
       resources:
@@ -46,7 +46,7 @@ services:
           devices:
             - driver: nvidia
               count: 1
-              capabilities: [gpu, utility]
+              capabilities: [gpu, compute, utility]
   worker-sglang:
     deploy:
       resources:
@@ -54,4 +54,20 @@ services:
           devices:
             - driver: nvidia
               count: 1
-              capabilities: [gpu, utility]
+              capabilities: [gpu, compute, utility]
+  worker-embed:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, compute, utility]
+  worker-rerank:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, compute, utility]

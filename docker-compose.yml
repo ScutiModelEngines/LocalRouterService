@@ -208,6 +208,36 @@ services:
       - ${SERVICE_MODELS_PATH:-localrouter_files}:/models:ro
     networks: [localrouter]
 
+  worker-embed:
+    build:
+      context: ${LOCALROUTER_SRC:-../LocalRouter}
+      dockerfile: workers/embed/Dockerfile
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    image: localrouter_embed:latest
+    restart: unless-stopped
+    profiles: ["embed", "gpu"]
+    environment:
+      SERVICE_MODELS_DIR: /models
+      SERVICE_PORT: 8000
+    volumes:
+      - ${SERVICE_MODELS_PATH:-localrouter_files}:/models:ro
+    networks: [localrouter]
+
+  worker-rerank:
+    build:
+      context: ${LOCALROUTER_SRC:-../LocalRouter}
+      dockerfile: workers/rerank/Dockerfile
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    image: localrouter_rerank:latest
+    restart: unless-stopped
+    profiles: ["rerank", "gpu"]
+    environment:
+      SERVICE_MODELS_DIR: /models
+      SERVICE_PORT: 8000
+    volumes:
+      - ${SERVICE_MODELS_PATH:-localrouter_files}:/models:ro
+    networks: [localrouter]
+
 volumes:
   localrouter_data:
     name: localrouter_data

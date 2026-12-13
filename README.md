@@ -10,7 +10,7 @@ Docker Compose stack for the LocalRouter model router. Built from `../LocalRoute
 - Both sidecars: `docker compose --profile ollama --profile bitnet up -d --build`
 - Everything that runs on a CPU (Ollama, bitnet and every CPU worker): `docker compose --profile cpu up -d --build`
 - Everything, with an NVIDIA GPU: `docker compose -f docker-compose.yml -f docker-compose.gpu.yml --profile cpu --profile gpu up -d --build`
-- One worker only: `docker compose --profile whisper up -d --build` (profiles `whisper`, `moonshine`, `piper`, `paradee`, `tesseract`, `paddle`; GPU only: `kitten2`, `tem`, `audio8`, `ming3`, `sglang`)
+- One worker only: `docker compose --profile whisper up -d --build` (profiles `whisper`, `moonshine`, `piper`, `paradee`, `tesseract`, `paddle`; GPU only: `embed`, `rerank`, `kitten2`, `tem`, `audio8`, `ming3`, `sglang`)
 - Stop: `docker compose --profile cpu --profile gpu --profile bitnet down`
 
 `run.bat` offers the same as a menu. Copy `.env.example` to `.env` and edit before the first start. Health is `GET /health` on port `29656` without auth.
